@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <section class="intro">{{ .Content }}</section>
+  {{ range where site.Sections "Type" "in" (slice "mixes" "mappings" "listening") }}
+    <section class="latest">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ range first 3 .Pages }}{{ partial "card.html" . }}{{ else }}<p class="empty">Nothing here yet.</p>{{ end }}
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,31 @@
+baseURL = 'https://acido.tech/'
+locale = 'en-us'
+title = 'acido.tech'
+enableRobotsTXT = true
+timeZone = 'Europe/Madrid'
+
+[params]
+  description = 'DJ mixes, Traktor mappings and music I have been listening to.'
+
+[taxonomies]
+  tag = 'tags'
+  genre = 'genres'
+
+[[menus.main]]
+  name = 'Mixes'
+  pageRef = '/mixes'
+  weight = 10
+
+[[menus.main]]
+  name = 'Mappings'
+  pageRef = '/mappings'
+  weight = 20
+
+[[menus.main]]
+  name = 'Listening'
+  pageRef = '/listening'
+  weight = 30
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html', 'rss']

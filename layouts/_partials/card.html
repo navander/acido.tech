@@ -1,0 +1,5 @@
+<article class="card">
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ partial "meta.html" . }}
+  {{ with .Summary }}<p>{{ . | plainify | truncate 180 }}</p>{{ end }}
+</article>

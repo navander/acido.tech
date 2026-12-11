@@ -1,0 +1,6 @@
+{{- /* Mixcloud player. Pass the mix path, e.g. "your-user/your-mix-name". */ -}}
+{{- $path := printf "/%s/" (strings.Trim . "/") -}}
+<div class="player">
+  <iframe width="100%" height="120" loading="lazy" frameborder="0" allow="autoplay" title="Mixcloud player"
+    src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed={{ $path | urlquery }}"></iframe>
+</div>
