@@ -1,5 +1,51 @@
 {{- /* Extra styles on top of the Bear Blog theme (see themes/hugo-bearblog/layouts/partials/style.html). */ -}}
+<link rel="preload" href="{{ "fonts/roboto-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Roboto (the font of YouTube video titles), self-hosted from static/fonts/.
+     Variable font: any weight from 400 to 700. Latin subset only. */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("{{ "fonts/roboto-latin.woff2" | relURL }}") format("woff2");
+  }
+  @font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("{{ "fonts/roboto-latin-italic.woff2" | relURL }}") format("woff2");
+  }
+  :root {
+    --font-main: Roboto, Arial, sans-serif;
+    --font-secondary: Roboto, Arial, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 { font-weight: 700; }
+  time { font-family: var(--font-secondary); font-variant-numeric: tabular-nums; }
+
+  /* Navy background (#041b37), green text and headings, lilac links and
+     accents, orange-red dates. Loaded after the theme's styles, so it replaces both
+     its light and dark palettes. */
+  :root {
+    --background-color: #041b37;
+    --heading-color: #82d037;
+    --text-color: #92d237;
+    --link-color: #9a87be;
+    --visited-color: #9a87be;
+    --blockquote-color: #92d237;
+    --accent-color: #9a87be;
+    color-scheme: dark;
+  }
+
+  a { text-decoration: underline; text-decoration-color: var(--accent-color); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  .title, .title:hover { text-decoration: none; }
+  time { color: #ff3f00; }
+  ::selection { background: var(--accent-color); color: var(--background-color); }
+  hr, blockquote { border-color: var(--accent-color); }
+  th, td { border-bottom: 1px solid var(--accent-color); }
+
   .meta { margin-top: -0.5em; }
   .player { margin: 1.5em 0; }
   .tracklist time { margin-right: 0.5em; }
