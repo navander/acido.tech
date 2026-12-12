@@ -7,25 +7,25 @@ theme = 'hugo-bearblog'
 
 [params]
   title = 'acido.tech'
-  description = 'DJ mixes, Traktor mappings and music I have been listening to.'
+  description = 'DJ tooling (Traktor mappings, automation) and the music I have been listening to: tracks from Bandcamp, Spotify and YouTube, and DJ sets I liked.'
 
 [taxonomies]
   tag = 'tags'
   genre = 'genres'
 
 [[menus.main]]
-  name = 'Mixes'
-  pageRef = '/mixes'
+  name = 'Mixed'
+  pageRef = '/mixed'
   weight = 10
 
 [[menus.main]]
-  name = 'Mappings'
-  pageRef = '/mappings'
+  name = 'Tooling'
+  pageRef = '/tooling'
   weight = 20
 
 [[menus.main]]
-  name = 'Listening'
-  pageRef = '/listening'
+  name = 'Listened'
+  pageRef = '/listened'
   weight = 30
 
 [outputs]

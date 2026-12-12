@@ -5,8 +5,9 @@ draft: true
 duration: 1h 02m
 genres: [techno]
 tags: [live]
-# Path of the mix on Mixcloud: mixcloud.com/<this>/
+# Fill in one of these. Mixcloud: the path after mixcloud.com/. SoundCloud: the full URL.
 mixcloud: your-user/your-mix-name
+soundcloud: ''
 tracklist:
   - { time: "00:00", artist: "Artist", title: "Track" }
   - { time: "05:30", artist: "Artist", title: "Track" }

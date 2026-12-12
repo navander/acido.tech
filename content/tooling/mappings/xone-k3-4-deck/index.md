@@ -2,6 +2,7 @@
 title: Allen & Heath Xone:K3 – 4 decks (Traktor Pro 4)
 date: 2026-12-12
 tags: [traktor, xone-k3]
+aliases: [/mappings/xone-k3-4-deck/]
 ---
 A three-layer mapping for the Xone:K3 controlling four decks in Traktor Pro 4.
 The Layer button cycles through the layers and its LED shows the active one;

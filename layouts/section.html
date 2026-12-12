@@ -2,5 +2,12 @@
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p>{{ . }}</p>{{ end }}
   {{ .Content }}
-  {{ partial "post-list.html" .Pages }}
+  {{ with .Sections }}
+    {{ range . }}
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{ partial "post-list.html" .RegularPagesRecursive }}
+    {{ end }}
+  {{ else }}
+    {{ partial "post-list.html" .Pages }}
+  {{ end }}
 {{ end }}

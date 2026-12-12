@@ -5,7 +5,9 @@ draft: true
 duration: ''
 genres: []
 tags: []
-mixcloud: your-user/{{ .File.ContentBaseName }}
+# Fill in one of these. Mixcloud: the path after mixcloud.com/. SoundCloud: the full URL.
+mixcloud: ''
+soundcloud: ''
 tracklist:
   - { time: "00:00", artist: "", title: "" }
 ---

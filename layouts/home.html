@@ -3,7 +3,7 @@
   {{ range site.Menus.main }}
     {{ with .Page }}
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      {{ partial "post-list.html" (first 5 .Pages) }}
+      {{ partial "post-list.html" (first 5 .RegularPagesRecursive) }}
     {{ end }}
   {{ end }}
 {{ end }}

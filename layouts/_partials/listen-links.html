@@ -1,0 +1,11 @@
+{{- /* "Listen on" links from the `links` front matter map (bandcamp, spotify, youtube, soundcloud, mixcloud…). Empty values are skipped. */ -}}
+{{- $names := dict "bandcamp" "Bandcamp" "spotify" "Spotify" "youtube" "YouTube" "soundcloud" "SoundCloud" "mixcloud" "Mixcloud" "applemusic" "Apple Music" -}}
+{{- $links := slice -}}
+{{- range $k, $v := .Params.links -}}
+  {{- if $v -}}
+    {{- $links = $links | append (printf `<a href="%s" rel="noopener">%s</a>` $v (index $names $k | default (title $k))) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links -}}
+  <p class="listen">Listen on {{ delimit . " · " | safeHTML }}</p>
+{{- end -}}

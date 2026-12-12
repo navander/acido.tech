@@ -1,4 +1,5 @@
 ---
-title: Mixes
-description: DJ mixes, streamed from Mixcloud.
+title: Mixed
+description: DJ mixes I've played, streamed from Mixcloud and SoundCloud.
+aliases: [/mixes/]
 ---

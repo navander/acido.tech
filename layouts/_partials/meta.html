@@ -1,5 +1,7 @@
 <p class="meta">
   <i><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "02 Jan, 2006" site.Params.dateFormat) }}</time></i>
+  {{ with .Params.dj }} · {{ . }}{{ end }}
+  {{ with .Params.event }} · {{ . }}{{ end }}
   {{ with .Params.duration }} · {{ . }}{{ end }}
   {{ with .GetTerms "genres" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}
 </p>

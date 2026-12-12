@@ -1,0 +1,5 @@
+{{- /* SoundCloud player. Pass the full track URL, e.g. "https://soundcloud.com/your-user/your-mix". */ -}}
+<div class="player">
+  <iframe width="100%" height="166" loading="lazy" frameborder="0" scrolling="no" allow="autoplay" title="SoundCloud player"
+    src="https://w.soundcloud.com/player/?url={{ . | urlquery }}&visual=false&show_comments=false&hide_related=true"></iframe>
+</div>

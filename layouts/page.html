@@ -3,6 +3,8 @@
   {{ partial "meta.html" . }}
 
   {{ with .Params.mixcloud }}{{ partial "mixcloud.html" . }}{{ end }}
+  {{ with .Params.soundcloud }}{{ partial "soundcloud.html" . }}{{ end }}
+  {{ partial "listen-links.html" . }}
 
   <content>
     {{ .Content }}

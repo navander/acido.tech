@@ -1,4 +1,4 @@
 ---
 title: acido.tech
 ---
-DJ mixes, the Traktor mappings I play them with, and music I've been listening to.
+DJ tooling (Traktor mappings, automation and other gear tweaks) and the music I've been listening to: tracks from Bandcamp, Spotify and YouTube, and DJ sets I liked.

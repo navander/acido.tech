@@ -1,6 +1,6 @@
 # acido.tech
 
-DJ mixes, Traktor mappings and music I've been listening to. Built with
+DJ tooling (Traktor mappings, automation) and music I've been listening to. Built with
 [Hugo](https://gohugo.io) and published to GitHub Pages at https://acido.tech.
 
 ## Writing
@@ -13,17 +13,39 @@ hugo server -D             # preview at http://localhost:1313, drafts included
 
 New posts (they start as drafts; set `draft: false` to publish):
 
+The site has three sections, two of them with subsections:
+
+| Menu | Folder | Subsections |
+|---|---|---|
+| Mixed | `content/mixed/` | none |
+| Tooling | `content/tooling/` | `mappings/`, `automations/`, `tweaks/` |
+| Listened | `content/listened/` | `songs/`, `sets/` |
+
 ```sh
-hugo new mixes/2026-12-warehouse.md
-hugo new listening/some-album.md
+hugo new mixed/2026-12-warehouse.md
+hugo new tooling/mappings/my-controller/index.md
+hugo new tooling/automations/some-script.md
+hugo new tooling/tweaks/some-tweak.md
+hugo new --kind songs listened/songs/artist-track.md
+hugo new --kind sets listened/sets/dj-at-event.md
 ```
 
-- **Mixes**: upload the mix to Mixcloud, then put its path (`user/mix-name`, the part
-  after `mixcloud.com/`) in `mixcloud:` and fill in `tracklist:`. Inside a post body
-  you can also use `{{< mixcloud "user/mix-name" >}}`.
-- **Mappings**: one folder per mapping under `content/mappings/`, with an `index.md`
-  and the `.tsi` next to it. Every `.tsi` in the folder is listed as a download.
-- **Listening**: plain posts. `genres` and `tags` build their own index pages.
+Songs and sets need `--kind`: Hugo picks the post template by top-level section, so
+without it they get the plain default.
+
+- **Mixed**: upload the mix, then fill in one of `mixcloud:` (the path after
+  `mixcloud.com/`, e.g. `user/mix-name`) or `soundcloud:` (the full track URL), plus
+  `tracklist:`. Inside a post body you can also use `{{< mixcloud "user/mix-name" >}}`
+  or `{{< soundcloud "https://soundcloud.com/user/mix" >}}`.
+- **Mappings**: one folder per mapping, with an `index.md` and the `.tsi` next to it.
+  Every `.tsi` in the folder is listed as a download.
+- **Automations** and **Tweaks**: plain posts.
+- **Songs** and **Sets**: fill in `links:` (bandcamp, spotify, youtube, soundcloud,
+  mixcloud, applemusic; leave unused ones empty) and they show as "Listen on" links.
+  Sets also take `dj:` and `event:`.
+
+`genres` and `tags` build their own index pages. To reorder subsections, change
+`weight:` in their `_index.md`.
 
 Pushing to `main` builds and publishes the site (`.github/workflows/hugo.yml`).
 
@@ -32,7 +54,7 @@ Pushing to `main` builds and publishes the site (`.github/workflows/hugo.yml`).
 | Path | What |
 |---|---|
 | `hugo.toml` | Site settings and menu |
-| `content/` | Posts, one folder per section |
+| `content/` | Posts, one folder per section and subsection |
 | `themes/hugo-bearblog/` | [Bear Blog theme](https://github.com/janraasch/hugo-bearblog) (git submodule; don't edit) |
 | `layouts/` | Overrides of the theme: mix/mapping pages, lists, footer, extra CSS in `_partials/custom_head.html` |
 | `archetypes/` | Templates for `hugo new` |
