@@ -36,7 +36,7 @@
       {{ $tsi := resources.Copy (path.Join $.RelPermalink $name) . }}
       <h2>Download</h2>
       <ul><li><a href="{{ $tsi.RelPermalink }}" download>{{ $name }}</a> <small>({{ div (len $tsi.Content) 1024 }} KB)</small></li></ul>
-      <p><small><a href="{{ $.Params.release }}">Release v{{ $.Params.version }} on GitHub</a></small></p>
+      <p><small><a href="{{ $.Params.release }}">Release on GitHub</a></small></p>
     {{ end }}
   {{ end }}
 
