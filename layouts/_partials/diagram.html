@@ -1,18 +1,20 @@
 {{- /* A rendered K3 diagram, shown at most 380px wide (.diagram img in custom_head.html)
        from 760/1140px WebPs so it stays sharp on high-density screens, linking to a
-       2000px version. Files go next to the page as <name>-<width>.webp.
+       2000px JPEG on the site's navy. Files go next to the page as <name>-<width>.webp/.jpg.
        Pass img, name, page, caption, desc. */ -}}
 {{- $dir := .page.RelPermalink -}}
 {{- $img := .img -}}
 {{- $name := .name -}}
 {{- $sizes := dict -}}
-{{- range slice 760 1140 2000 -}}
+{{- range slice 760 1140 -}}
   {{- $r := $img.Resize (printf "%dx webp q85" .) | resources.Copy (path.Join $dir (printf "%s-%d.webp" $name .)) -}}
   {{- $sizes = merge $sizes (dict (string .) $r) -}}
 {{- end -}}
 {{- $s := index $sizes "760" -}}
 {{- $m := index $sizes "1140" -}}
-{{- $l := index $sizes "2000" -}}
+{{- /* Full-size view opens on its own, outside the page: flatten it onto the site's
+       navy background (JPEG has no transparency) so the light labels stay readable. */ -}}
+{{- $l := $img.Resize "2000x jpg q85 #041b37" | resources.Copy (path.Join $dir (printf "%s-2000.jpg" $name)) -}}
 <figure class="diagram">
   <a href="{{ $l.RelPermalink }}"><img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 2x, {{ $m.RelPermalink }} 3x" width="380" height="{{ div (mul $s.Height 380) $s.Width }}" alt="{{ .caption }}" loading="lazy"></a>
   <figcaption><b>{{ .caption }}</b>{{ with .desc }} · {{ . }}{{ end }}</figcaption>
