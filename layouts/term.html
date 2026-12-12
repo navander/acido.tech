@@ -1,4 +1,5 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ range .Pages }}{{ partial "card.html" . }}{{ end }}
+  <h3 style="margin-bottom:0">Filtering for "{{ .Title }}"</h3>
+  <small><a href="{{ .Parent.RelPermalink }}">All {{ .Parent.Title | lower }}</a></small>
+  {{ partial "post-list.html" .Pages }}
 {{ end }}

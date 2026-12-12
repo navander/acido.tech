@@ -7,6 +7,7 @@ DJ mixes, Traktor mappings and music I've been listening to. Built with
 
 ```sh
 brew install hugo          # once
+git submodule update --init # once per clone, fetches the theme
 hugo server -D             # preview at http://localhost:1313, drafts included
 ```
 
@@ -32,8 +33,8 @@ Pushing to `main` builds and publishes the site (`.github/workflows/hugo.yml`).
 |---|---|
 | `hugo.toml` | Site settings and menu |
 | `content/` | Posts, one folder per section |
-| `layouts/` | Templates (no external theme) |
-| `assets/css/site.css` | Styles |
+| `themes/hugo-bearblog/` | [Bear Blog theme](https://github.com/janraasch/hugo-bearblog) (git submodule; don't edit) |
+| `layouts/` | Overrides of the theme: mix/mapping pages, lists, footer, extra CSS in `_partials/custom_head.html` |
 | `archetypes/` | Templates for `hugo new` |
 | `static/CNAME` | Custom domain for GitHub Pages |
 

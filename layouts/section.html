@@ -1,5 +1,6 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
   {{ .Content }}
-  {{ range .Pages }}{{ partial "card.html" . }}{{ else }}<p class="empty">Nothing here yet.</p>{{ end }}
+  {{ partial "post-list.html" .Pages }}
 {{ end }}

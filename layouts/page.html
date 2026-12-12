@@ -1,28 +1,30 @@
 {{ define "main" }}
-  <article>
-    <header>
-      <h1>{{ .Title }}</h1>
-      {{ partial "meta.html" . }}
-    </header>
+  <h1>{{ .Title }}</h1>
+  {{ partial "meta.html" . }}
 
-    {{ with .Params.mixcloud }}{{ partial "mixcloud.html" . }}{{ end }}
+  {{ with .Params.mixcloud }}{{ partial "mixcloud.html" . }}{{ end }}
 
+  <content>
     {{ .Content }}
+  </content>
 
-    {{ with .Params.tracklist }}
-      <h2>Tracklist</h2>
-      <ol class="tracklist">
-        {{ range . }}
-          <li>{{ with .time }}<time>{{ . }}</time>{{ end }} <span class="artist">{{ .artist }}</span> – <span class="title">{{ .title }}</span></li>
-        {{ end }}
-      </ol>
-    {{ end }}
+  {{ with .Params.tracklist }}
+    <h2>Tracklist</h2>
+    <ol class="tracklist">
+      {{ range . }}
+        <li>{{ with .time }}<time>{{ . }}</time>{{ end }} <b>{{ .artist }}</b> – {{ .title }}</li>
+      {{ end }}
+    </ol>
+  {{ end }}
 
-    {{ with .Resources.Match "*.tsi" }}
-      <h2>Download</h2>
-      <ul class="downloads">
-        {{ range . }}<li><a href="{{ .RelPermalink }}" download>{{ .Name }}</a> <small>{{ div (len .Content) 1024 }} KB</small></li>{{ end }}
-      </ul>
-    {{ end }}
-  </article>
+  {{ with .Resources.Match "*.tsi" }}
+    <h2>Download</h2>
+    <ul>
+      {{ range . }}<li><a href="{{ .RelPermalink }}" download>{{ .Name }}</a> <small>({{ div (len .Content) 1024 }} KB)</small></li>{{ end }}
+    </ul>
+  {{ end }}
+
+  <p>
+    {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}
+  </p>
 {{ end }}

@@ -1,6 +1,6 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
-  <ul class="terms">
-    {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <small>{{ len .Pages }}</small></li>{{ end }}
-  </ul>
+  <p>
+    {{ range .Pages }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> <small>({{ len .Pages }})</small>&nbsp; {{ end }}
+  </p>
 {{ end }}
