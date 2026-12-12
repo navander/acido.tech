@@ -1,0 +1,70 @@
+{{- /*
+  One page per mapping, built from the latest GitHub release of each mapping in
+  github.com/navander/k3-mappings (see params.mappings in hugo.toml).
+
+  Each release carries a mapping.json (title, summary, tags, layers, slug, version),
+  the .tsi and the rendered layer PNGs. The release notes become the page text.
+  The other assets are only listed (params.assets: name + url); page.html downloads
+  the ones it shows, so unused files such as the light PNGs never reach the site.
+  Set HUGO_GITHUB_TOKEN to avoid GitHub's rate limit for anonymous requests.
+*/ -}}
+{{- $headers := dict "Accept" "application/vnd.github+json" -}}
+{{- with getenv "HUGO_GITHUB_TOKEN" -}}
+  {{- $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) -}}
+{{- end -}}
+
+{{- $releases := slice -}}
+{{- with try (resources.GetRemote site.Params.mappings.releases (dict "headers" $headers)) -}}
+  {{- with .Err -}}
+    {{- warnf "mappings: could not list releases: %s" . -}}
+  {{- else with .Value -}}
+    {{- $releases = . | transform.Unmarshal -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $seen := dict -}}
+{{- range $releases -}}
+  {{- if or .draft .prerelease -}}{{- continue -}}{{- end -}}
+  {{- $release := . -}}
+
+  {{- /* mapping.json says which mapping this release belongs to. */ -}}
+  {{- $info := dict -}}
+  {{- range where .assets "name" "mapping.json" -}}
+    {{- with try (resources.GetRemote .browser_download_url) -}}
+      {{- with .Err -}}{{- warnf "mappings: %s: %s" $release.tag_name . -}}
+      {{- else with .Value -}}
+        {{- /* GitHub serves release assets as text/plain or octet-stream: parse the text. */ -}}
+        {{- with try (transform.Unmarshal .Content) -}}
+          {{- with .Err -}}{{- warnf "mappings: %s: mapping.json: %s" $release.tag_name . -}}{{- else -}}{{- $info = .Value -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $slug := $info.slug -}}
+  {{- if not $slug -}}{{- continue -}}{{- end -}}
+  {{- /* Releases come newest first: keep only the latest per mapping. */ -}}
+  {{- if index $seen $slug -}}{{- continue -}}{{- end -}}
+  {{- $seen = merge $seen (dict $slug true) -}}
+
+  {{- $assets := slice -}}
+  {{- range .assets -}}
+    {{- $assets = $assets | append (dict "name" .name "url" .browser_download_url) -}}
+  {{- end -}}
+
+  {{- $.AddPage (dict
+    "path" $slug
+    "kind" "page"
+    "title" $info.title
+    "dates" (dict "date" (time.AsTime .published_at))
+    "content" (dict "mediaType" "text/markdown" "value" .body)
+    "params" (dict
+      "tags" $info.tags
+      "description" $info.summary
+      "layers" $info.layers
+      "slug" $slug
+      "version" $info.version
+      "release" .html_url
+      "assets" $assets
+    )
+  ) -}}
+{{- end -}}

@@ -9,6 +9,10 @@ theme = 'hugo-bearblog'
   title = 'acido.tech'
   description = 'DJ tooling (Traktor mappings, automation) and the music I have been listening to: tracks from Bandcamp, Spotify and YouTube, and DJ sets I liked.'
 
+# Traktor mappings come from the releases of this repo (content/tooling/mappings/_content.gotmpl).
+[params.mappings]
+  releases = 'https://api.github.com/repos/navander/k3-mappings/releases'
+
 [taxonomies]
   tag = 'tags'
   genre = 'genres'
@@ -31,3 +35,7 @@ theme = 'hugo-bearblog'
 [outputs]
   home = ['html', 'rss']
   section = ['html', 'rss']
+
+# Re-download remote resources (mapping releases) at most every 10 minutes locally.
+[caches.getresource]
+  maxAge = '10m'

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Sent by navander/k3-mappings after it publishes a mapping release.
+  repository_dispatch:
+    types: [mappings-released]
 
 permissions:
   contents: read
@@ -36,6 +39,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build
+        env:
+          HUGO_GITHUB_TOKEN: ${{ github.token }} # reads k3-mappings releases without the anonymous rate limit
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,10 @@
+{{- /* A rendered K3 diagram: 900px WebP inline, linking to a 2000px version, both
+       saved next to the page as <name>.webp / <name>-large.webp.
+       Pass img, name, page, caption, desc. */ -}}
+{{- $dir := .page.RelPermalink -}}
+{{- $small := .img.Resize "900x webp q80" | resources.Copy (path.Join $dir (printf "%s.webp" .name)) -}}
+{{- $large := .img.Resize "2000x webp q85" | resources.Copy (path.Join $dir (printf "%s-large.webp" .name)) -}}
+<figure class="diagram">
+  <a href="{{ $large.RelPermalink }}"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .caption }}" loading="lazy"></a>
+  <figcaption><b>{{ .caption }}</b>{{ with .desc }} · {{ . }}{{ end }}</figcaption>
+</figure>

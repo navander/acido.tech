@@ -19,6 +19,28 @@
     </ol>
   {{ end }}
 
+  {{- /* Mappings from k3-mappings releases: diagrams (dark variant, suits the site) and the .tsi. */ -}}
+  {{ with .Params.assets }}
+    {{ with $.Params.layers }}<h2>Layers</h2>{{ end }}
+    {{ range $i, $l := $.Params.layers }}
+      {{ with partial "release-asset.html" (dict "page" $ "name" (printf "layer-%d-dark.png" (add $i 1))) }}
+        {{ partial "diagram.html" (dict "img" . "page" $ "name" (printf "layer-%d" (add $i 1)) "caption" (printf "Layer %d – %s" (add $i 1) $l.title) "desc" ($l.description | default "")) }}
+      {{ end }}
+    {{ end }}
+    {{ with partial "release-asset.html" (dict "page" $ "name" "overview-dark.png") }}
+      {{ partial "diagram.html" (dict "img" . "page" $ "name" "overview" "caption" "All layers" "desc" "") }}
+    {{ end }}
+
+    {{ $name := printf "%s.tsi" $.Params.slug }}
+    {{ with partial "release-asset.html" (dict "page" $ "name" $name) }}
+      {{ $tsi := resources.Copy (path.Join $.RelPermalink $name) . }}
+      <h2>Download</h2>
+      <ul><li><a href="{{ $tsi.RelPermalink }}" download>{{ $name }}</a> <small>({{ div (len $tsi.Content) 1024 }} KB)</small></li></ul>
+      <p><small><a href="{{ $.Params.release }}">Release v{{ $.Params.version }} on GitHub</a></small></p>
+    {{ end }}
+  {{ end }}
+
+  {{- /* Hand-made page bundles with a .tsi next to index.md. */ -}}
   {{ with .Resources.Match "*.tsi" }}
     <h2>Download</h2>
     <ul>

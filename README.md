@@ -23,7 +23,6 @@ The site has three sections, two of them with subsections:
 
 ```sh
 hugo new mixed/2026-12-warehouse.md
-hugo new tooling/mappings/my-controller/index.md
 hugo new tooling/automations/some-script.md
 hugo new tooling/tweaks/some-tweak.md
 hugo new --kind songs listened/songs/artist-track.md
@@ -37,8 +36,12 @@ without it they get the plain default.
   `mixcloud.com/`, e.g. `user/mix-name`) or `soundcloud:` (the full track URL), plus
   `tracklist:`. Inside a post body you can also use `{{< mixcloud "user/mix-name" >}}`
   or `{{< soundcloud "https://soundcloud.com/user/mix" >}}`.
-- **Mappings**: one folder per mapping, with an `index.md` and the `.tsi` next to it.
-  Every `.tsi` in the folder is listed as a download.
+- **Mappings**: come from the releases of
+  [navander/k3-mappings](https://github.com/navander/k3-mappings): one page per mapping,
+  built at deploy time by `content/tooling/mappings/_content.gotmpl` from the latest
+  release (notes, layer diagrams, `.tsi`). Publishing a release there redeploys this
+  site. To preview locally, run `hugo server` with internet access. A hand-made folder
+  with `index.md` and a `.tsi` next to it still works too.
 - **Automations** and **Tweaks**: plain posts.
 - **Songs** and **Sets**: fill in `links:` (bandcamp, spotify, youtube, soundcloud,
   mixcloud, applemusic; leave unused ones empty) and they show as "Listen on" links.

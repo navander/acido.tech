@@ -1,0 +1,15 @@
+{{- /* Returns the release asset called .name from the page's params.assets (see
+       content/tooling/mappings/_content.gotmpl), downloaded at build time, or false.
+       GitHub serves assets as octet-stream, so the file is re-created from its bytes
+       under its own name: Hugo then knows a .png is an image it can resize. */ -}}
+{{- $res := false -}}
+{{- range where (.page.Params.assets | default slice) "name" .name -}}
+  {{- with try (resources.GetRemote .url) -}}
+    {{- with .Err -}}
+      {{- warnf "%s: %s" $.name . -}}
+    {{- else with .Value -}}
+      {{- $res = resources.FromString (printf "mappings/%s/%s" $.page.Params.slug $.name) .Content -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}
